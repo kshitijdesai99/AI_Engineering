@@ -1,6 +1,8 @@
-# Project 2 — BM25 + Rerank + LLM Answer Pipeline
+# Document search agent
 
-Two-stage retrieval (BM25 → ZeroEntropy reranker) with LLM answer generation over a chunked PDF corpus.
+I built a retrieval-augmented generation (RAG) agent that answers questions across 37 physics documents. It searches 3,241 passages, reads the surrounding pages and cites its sources.
+
+I checked how often the first result contained the evidence needed to answer a question. Reranking improved that result from **19 to 20 of 26 questions**.
 
 ## Pipeline
 
@@ -9,7 +11,7 @@ Question
     ↓
 [BM25]  — retrieve top-100 candidate chunks by keyword overlap
     ↓
-[ZeroEntropy Reranker (zerank-2)]  — score & re-rank, keep top-10
+[ZeroEntropy Reranker (zerank-2)]  — score up to 50 candidates and keep 10
     ↓
 [Expand Context]  — add all chunks from prev/next page of each hit
     ↓
@@ -20,12 +22,14 @@ Answer
 
 ## Eval Results
 
-All rerank results use `topk=10`.
+I counted a match when the first passage came from the expected document and one of the accepted pages.
 
-| File | Questions | BM25 Only | BM25 + Rerank (top 10) |
-|---|---|---|---|
-| `evals/easy.csv` | 17 | **17/17 (100%)** | **17/17 (100%)** |
-| `evals/hard.csv` | 9 | **9/9 (100%)** | **9/9 (100%)** |
+| Questions | Keyword search | After reranking |
+|---|---|---|
+| Factual | [11 of 17](evals/results_easy_keyword.json) | [14 of 17](evals/results_easy_rerank.json) |
+| Harder | [8 of 9](evals/results_hard_keyword.json) | [6 of 9](evals/results_hard_rerank_top10.json) |
+
+Keyword search found a matching page in the first five results for all 26 questions. After reranking, one matching page fell to sixth place on a harder question. These tests measure page retrieval. I did not score the generated answers.
 
 ## Files
 

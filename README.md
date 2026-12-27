@@ -1,9 +1,12 @@
-# Before you do anything
-1. Set up venv -> python3.12 -m venv .venv
-2. Activate venv -> source .venv/bin/activate
-3. install uv -> pip install uv
-4. uv sync
-5. the cd to individual projects and run the code (refer to each project's README.md for details)
+# Agents for code execution and document search
 
-* project1 - Agentic System with Python Code Execution
-* project2 - Agentic System which can search documents and answer questions
+I built two agents. One runs Python to solve maths problems and draw charts. The other searches 37 physics documents and cites the page behind each answer.
+
+| Project | Example task | How to check the result |
+| --- | --- | --- |
+| [Code execution](project1/README.md) | Calculate a total or plot a trend | Inspect the Python output and tool calls |
+| [Document search](project2/README.md) | Find a fact in a document | Compare the cited page with the expected source |
+
+## Local setup
+
+From the repository root, use Python 3.12 or later and run `uv sync`. Activate the environment with `source .venv/bin/activate`. Open the relevant project folder and follow its guide for credentials, dependencies and evaluation commands.

@@ -1,6 +1,8 @@
-# Project 1 — LLM Code Execution Agent
+# Code execution agent
 
-Generates and executes Python code inside a persistent Docker container. Routes queries through a classifier to specialized sub-agents (compute, visualize, chat). Traces all runs to LangSmith. Includes a parallel eval harness with tool-level diagnostics.
+The agent answers questions that need a calculation or a chart by running Python in a persistent Docker container. A router sends conversational questions directly to the chat model.
+
+I tested the agent with two models on the same 20 maths problems. Both solved all 20. The [OpenAI run](evals/results_test_openai.json) averaged 3.69 seconds per question and the [Gemini run](evals/results_test_gemini.json) averaged 4.95 seconds. I checked charts separately.
 
 ## Eval Results
 
